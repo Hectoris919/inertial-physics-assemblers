@@ -88,7 +88,6 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         }
         inertial$leaseUntil = player.level().getGameTime() + 24;
         if (inertial$pending || value == Drag.HEARTBEAT) return;
-        // Merely opening the control at its resting position does not start a structure scan.
         if (inertial$motion == null && value == (Sable.HELPER.getContaining(inertial$self()) == null ? 0 : Drag.FULL)) return;
         inertial$driving = true;
         inertial$start().drag(value / (double) Drag.FULL);
@@ -102,7 +101,8 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
 
     @Override public void inertial$stroke(DeployerFakePlayer hand) {
         if (inertial$pending || inertial$driving) return;
-        long now = inertial$self().getLevel().getGameTime();
+		assert inertial$self().getLevel() != null;
+		long now = inertial$self().getLevel().getGameTime();
         if (now == inertial$lastStroke) return;
         inertial$lastStroke = now;
         inertial$start().stroke();
@@ -115,7 +115,6 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         return true;
     }
 
-    // Every direct invocation, including Simulated's original release packet, passes through this gate.
     @Inject(method = "assembleOrDisassemble", at = @At("HEAD"), cancellable = true)
     private void inertial$gate(CallbackInfo ci) {
         if (!inertial$commit) ci.cancel();
@@ -136,12 +135,12 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         var motion = inertial$motion;
         if (motion == null) return;
         var sub = Sable.HELPER.getContaining(be);
-        if (motion.assembled() != (sub != null)) {
+        if (motion.assembled() == (sub == null)) {
             inertial$reset();
             return;
         }
         if (inertial$pending) {
-            if (!disassembling) inertial$reset(); // Alignment stopped without moving the block.
+            if (!disassembling) inertial$reset();
             return;
         }
         if (motion.atRestAtHome()) {
@@ -192,7 +191,7 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         try {
             TransferGuard.run(be.getBlockPos(), inertial$motion.blocks(), sub == null, be::assembleOrDisassemble);
         } catch (TransferGuard.Grew grew) {
-            primaryAssembler = false; // This branch only occurs in the ground-to-plot call.
+            primaryAssembler = false;
             inertial$grew(grew.count);
             return;
         } finally {
@@ -204,7 +203,8 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         } else if (!disassembling) {
             inertial$reset();
         } else {
-            inertial$sync(be.getLevel().getGameTime());
+			assert be.getLevel() != null;
+			inertial$sync(be.getLevel().getGameTime());
         }
     }
 
@@ -218,13 +218,10 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         } catch (TransferGuard.Grew grew) {
             inertial$grew(grew.count);
         }
-        // Simulated removes its alignment constraint immediately after this call.
     }
 
     @Inject(method = "placeIntoWorld", at = @At("RETURN"))
     private void inertial$retireEmptyPlot(CallbackInfo ci) {
-        // Sable releases the rigid body during transfer, then ordinarily unregisters the plot next tick.
-        // A save in that interval visits the obsolete body. Finish Sable's own removal after alignment cleanup.
         var sub = inertial$reservation;
         if (sub == null || !sub.isRemoved()) return;
         var bounds = sub.getPlot().getBoundingBox();
@@ -242,7 +239,8 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
         inertial$motion.resizeCarryingTravel(blocks);
         if (!inertial$motion.automatic() && !inertial$driving) inertial$motion.release();
         inertial$self().setChanged();
-        inertial$sync(inertial$self().getLevel().getGameTime());
+		assert inertial$self().getLevel() != null;
+		inertial$sync(inertial$self().getLevel().getGameTime());
     }
 
     @Unique private void inertial$unlock() {
@@ -251,7 +249,6 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
     }
 
     @Unique private void inertial$finishIdle() {
-        // Keep a player's live grip when their lever happens to be resting at home.
         UUID owner = inertial$operator;
         boolean driving = inertial$driving;
         inertial$reset();
@@ -262,8 +259,7 @@ abstract class AssemblerEntityMixin implements AssemblerControl {
     @Inject(method = "setParent", at = @At("RETURN"))
     private void inertial$adoptMovedBlock(Level level, CallbackInfo ci) {
         if (level.isClientSide || inertial$motion == null) return;
-        if (inertial$motion.assembled() != (Sable.HELPER.getContaining(inertial$self()) != null)) {
-            // afterMove runs on the destination block after its source NBT has been copied.
+        if (inertial$motion.assembled() == (Sable.HELPER.getContaining(inertial$self()) == null)) {
             inertial$clear();
             inertial$self().setChanged();
         }

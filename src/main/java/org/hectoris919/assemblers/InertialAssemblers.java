@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import io.netty.buffer.ByteBuf;
+import org.jetbrains.annotations.NotNull;
 
 @Mod("inertial_assemblers")
 public final class InertialAssemblers {
@@ -40,6 +41,6 @@ public final class InertialAssemblers {
         public static final Type<Drag> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("inertial_assemblers", "drag"));
         public static final StreamCodec<ByteBuf, Drag> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, Drag::pos, ByteBufCodecs.SHORT, Drag::value, Drag::new);
-        @Override public Type<Drag> type() { return TYPE; }
+        @Override public @NotNull Type<Drag> type() { return TYPE; }
     }
 }

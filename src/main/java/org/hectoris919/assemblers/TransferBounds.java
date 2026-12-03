@@ -9,9 +9,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import java.util.Collection;
 import java.util.IdentityHashMap;
 
-/** Exact bounds for the source plot during one synchronous disassembly. */
 public final class TransferBounds {
-    // A null entry is an eligible chunk that has not needed a contraction yet.
     private final IdentityHashMap<LevelChunk, Occupancy> chunks = new IdentityHashMap<>();
 
     TransferBounds(Collection<PlotChunkHolder> holders) {
@@ -32,7 +30,6 @@ public final class TransferBounds {
     public BoundingBox3i rebuild(LevelChunk chunk) {
         Occupancy counts = chunks.get(chunk);
         if (counts == null) {
-            // Sable has already written the new block into the section at this point.
             counts = new Occupancy(chunk);
             chunks.put(chunk, counts);
         }

@@ -12,12 +12,10 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** The physical Deployer that delivered a successful use can keep its current detent engaged. */
 public interface DeployerContact {
     void inertial$contact(PhysicsAssemblerBlockEntity assembler);
 
     static void bind(DeployerFakePlayer hand, PhysicsAssemblerBlockEntity assembler) {
-        // A fixed Create hand stands just inside the work cell, two blocks along its facing.
         Vec3 look = hand.getLookAngle();
         Direction facing = Direction.getNearest(look.x, look.y, look.z);
         BlockPos source = hand.blockPosition().relative(facing.getOpposite(), 2);
@@ -36,7 +34,8 @@ public interface DeployerContact {
         if (Sable.HELPER.getContaining(deployer) == Sable.HELPER.getContaining(assembler)) return false;
         Vec3 center = deployer.getBlockPos().getCenter();
         Vec3 dir = Vec3.atLowerCornerOf(facing.getNormal());
-        var hit = deployer.getLevel().clip(new ClipContext(center.add(dir.scale(1.515625)),
+		assert deployer.getLevel() != null;
+		var hit = deployer.getLevel().clip(new ClipContext(center.add(dir.scale(1.515625)),
                 center.add(dir.scale(2.484375)), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, deployer.getPlayer()));
         return hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(assembler.getBlockPos());
     }

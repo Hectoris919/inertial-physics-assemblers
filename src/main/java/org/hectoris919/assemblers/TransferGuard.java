@@ -11,7 +11,6 @@ import java.lang.ref.WeakReference;
 import java.util.Collection;
 import java.util.WeakHashMap;
 
-/** Only the assembler currently committing a transfer supplies a size limit. */
 public final class TransferGuard {
     private static final ThreadLocal<Check> CURRENT = new ThreadLocal<>();
     private static final WeakHashMap<SubLevel, WeakReference<BlockEntity>> ALIGNING = new WeakHashMap<>();
@@ -35,7 +34,6 @@ public final class TransferGuard {
 
     public static void run(BlockPos pos, int blocks, boolean assembling, Runnable action) {
         var previous = CURRENT.get();
-        // A nested transfer can change the outer plot while its counters are suspended.
         if (previous != null) {
             if (previous.bounds != null) previous.bounds.invalidate();
             if (previous.plotUpdates != null) previous.plotUpdates.invalidate();

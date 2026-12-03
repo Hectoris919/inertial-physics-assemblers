@@ -45,8 +45,6 @@ abstract class GlueSearchMixin {
     private boolean inertial$knownConnection(SimAssemblyContraption self, LevelAccessor level, BlockPos pos,
             BlockPos offset, Operation<Boolean> upstream) {
         if (inertial$candidates != null && honeyGlueCache.isEmpty()) {
-            // The native walk asks about up to 18 neighbors of the same block. All positive
-            // shortcuts use glue already discovered by this walk. Misses still run discovery.
             if (pos != inertial$origin || glueCache.size() != inertial$known) {
                 inertial$origin = pos;
                 inertial$known = glueCache.size();
@@ -56,10 +54,9 @@ abstract class GlueSearchMixin {
                 }
             }
             BlockPos target = pos.offset(offset);
-            for (int i = 0; i < inertial$candidates.size(); i++) {
-                SuperGlueEntity glue = inertial$candidates.get(i);
-                if (glueCache.contains(glue) && glue.contains(pos) && glue.contains(target)) return true;
-            }
+			for (SuperGlueEntity glue : inertial$candidates) {
+				if (glueCache.contains(glue) && glue.contains(pos) && glue.contains(target)) return true;
+			}
         }
         return upstream.call(self, level, pos, offset);
     }

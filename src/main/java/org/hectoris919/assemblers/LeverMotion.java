@@ -1,6 +1,5 @@
 package org.hectoris919.assemblers;
 
-/** One normalized lever stroke. Time is measured in server ticks. */
 public final class LeverMotion {
     public static final int IDLE_TICKS = 100;
     private static final double LOG_REFERENCE = Math.log1p(65535.0 / 1024.0);
@@ -12,7 +11,6 @@ public final class LeverMotion {
     private double position;
     private double velocity;
     private double target;
-    // Count outward from the stable endpoint so that the same code drives both directions.
     private int strokes;
     private int idleTicks;
     private boolean automatic;
@@ -50,7 +48,6 @@ public final class LeverMotion {
         if (automatic) updateSlotTarget();
     }
 
-    /** A larger structure joined after sizing. Carry over only the travel already paid for. */
     public void resizeCarryingTravel(int count) {
         double fractionPaid = Math.min(1.0, duration / travelTicks(count));
         boolean wantedEnd = target == 1.0 - home();
@@ -78,7 +75,6 @@ public final class LeverMotion {
             strokes = (int) Math.floor(Math.abs(position - home()) * (slots(blocks) - 1) + EPSILON);
         }
         automatic = true;
-        // Keep early strokes until sizing finishes. The physical target is always bounded.
         strokes = Math.min(15, strokes + 1);
         idleTicks = 0;
         updateSlotTarget();
@@ -106,7 +102,6 @@ public final class LeverMotion {
             velocity = 0;
             return;
         }
-        // From rest, 0.5 * acceleration * duration^2 is exactly one full stroke.
         double acceleration = Math.copySign(acceleration(), gap);
         double nextVelocity = velocity + acceleration;
         double travel = (velocity + nextVelocity) * 0.5;
@@ -114,7 +109,6 @@ public final class LeverMotion {
             position = target;
             velocity = 0;
         } else {
-            // When the input reverses, momentum can carry the lever into its physical stop.
             double nextPosition = position + travel;
             position = Math.clamp(nextPosition, 0.0, 1.0);
             velocity = nextPosition > 0.0 && nextPosition < 1.0 ? nextVelocity : 0;

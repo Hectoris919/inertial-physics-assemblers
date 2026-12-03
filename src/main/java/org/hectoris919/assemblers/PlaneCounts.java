@@ -1,6 +1,5 @@
 package org.hectoris919.assemblers;
 
-/** Number of occupied blocks in each coordinate plane of one axis of a plot chunk. */
 final class PlaneCounts {
     private final int[] counts;
     private final int origin;

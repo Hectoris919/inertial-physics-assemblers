@@ -6,7 +6,6 @@ import dev.ryanhcode.sable.sublevel.plot.LevelPlot;
 import dev.ryanhcode.sable.sublevel.plot.PlotChunkHolder;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Avoids repeating a union of every plot chunk when this edit provably leaves the union intact. */
 public final class PlotBoundsUpdates {
     private LevelPlot last;
     private final BoundingBox3i bounds = new BoundingBox3i();
@@ -21,14 +20,11 @@ public final class PlotBoundsUpdates {
 
     public boolean unaffected(LevelPlot plot, PlotChunkHolder holder, int x, int y, int z,
             BlockState before, BlockState after) {
-        // Require a native union in this scope. Rebuild if another caller changed the bounds.
         if (plot != last || !bounds.equals(plot.getBoundingBox())) return false;
         if (x < bounds.minX || x > bounds.maxX || y < bounds.minY || y > bounds.maxY
                 || z < bounds.minZ || z > bounds.maxZ) return false;
         if (!after.isAir() || before.isAir()) return true;
 
-        // An interior removal cannot touch an outer face. For boundary removals the holder
-        // has already processed the change and can often still witness each affected face.
         if (x > bounds.minX && x < bounds.maxX && y > bounds.minY && y < bounds.maxY
                 && z > bounds.minZ && z < bounds.maxZ) return true;
         BoundingBox3ic local = holder.getBoundingBox();

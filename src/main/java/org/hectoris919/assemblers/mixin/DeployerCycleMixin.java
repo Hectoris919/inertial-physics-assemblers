@@ -27,7 +27,6 @@ abstract class DeployerCycleMixin implements DeployerContact {
 
     @Inject(method = {"activate", "changeMode", "discardPlayer"}, at = @At("HEAD"))
     private void inertial$endContact(CallbackInfo ci) {
-        // Every new hand use must earn contact again through the block's ordinary use callback.
         inertial$contact = null;
     }
 
@@ -47,7 +46,6 @@ abstract class DeployerCycleMixin implements DeployerContact {
             inertial$contact = null;
             return;
         }
-        // At timer speed 32 or above a complete 2500-unit cycle fits inside five seconds.
         if (speed >= 32) return;
         if (!DeployerContact.stillAimed(self, inertial$contact)
                 || !((AssemblerControl) inertial$contact).inertial$keepContact()) inertial$contact = null;

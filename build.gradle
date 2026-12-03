@@ -32,7 +32,6 @@ configurations {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
-    // Upstream embeds Simulated, Veil, Ponder, Flywheel and Registrate in these three files.
     if (providers.gradleProperty('modJars').isPresent()) {
         packMods fileTree(providers.gradleProperty('modJars').get()) {
             include 'create-1.21.1-6.0.10.jar', 'create-aeronautics-bundled-1.21.1-1.3.3.jar', 'sable-neoforge-1.21.1-2.0.6.jar'
@@ -44,7 +43,6 @@ dependencies {
     }
 }
 
-// Nested mod classes are visible to FML at runtime. Expose the same jars to javac only.
 def nestedDir = layout.buildDirectory.dir('embeddedCompileLibraries')
 def extractJars = tasks.register('extractCompileLibraries', Sync) {
     inputs.files(configurations.packMods)

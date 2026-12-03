@@ -18,8 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = DeployerHandler.class, remap = false)
 abstract class DeployerUseMixin {
-    // Create rewrites a sublevel hit to its guessed work cell immediately after this call.
-    // Use the hit's own position for the normal item, permission and block interaction sequence.
     @Inject(method = "activateInner", at = @At(value = "INVOKE", ordinal = 0, target =
             "Lnet/minecraft/world/phys/BlockHitResult;getBlockPos()Lnet/minecraft/core/BlockPos;"))
     private static void inertial$useAssemblerHit(DeployerFakePlayer hand, Vec3 origin, BlockPos selected,

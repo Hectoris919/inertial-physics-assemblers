@@ -74,7 +74,6 @@ abstract class AssemblerGuiMixin extends BlockHoldInteraction {
 
     @Inject(method = "release", at = @At("HEAD"), cancellable = true)
     private void inertial$release(CallbackInfo ci) {
-        // The hold manager invokes stop() on release, interruption and target changes.
         ci.cancel();
     }
 
@@ -100,7 +99,6 @@ abstract class AssemblerGuiMixin extends BlockHoldInteraction {
     }
 
     @Unique private void inertial$playHandleSounds(Level level, BlockPos pos, float position) {
-        // Simulated quantizes the slider with round(value * 4). Seed from the first visible frame.
         int band = Math.round(position * 4f);
         if (inertial$lastSoundBand == -1) {
             inertial$lastSoundBand = band;
@@ -111,7 +109,6 @@ abstract class AssemblerGuiMixin extends BlockHoldInteraction {
             inertial$lastSoundBand += direction;
             var sound = inertial$lastSoundBand == 0 || inertial$lastSoundBand == 4
                     ? SimSoundEvents.ASSEMBLER_SHIFT : SimSoundEvents.ASSEMBLER_TICK;
-            // A frame can span several crossings. Use each intermediate crossing's own pitch.
             float at = inertial$lastSoundBand == band ? position : (inertial$lastSoundBand - 0.5f * direction) / 4f;
             sound.playAt(level, pos, 0.5f, 0.8f + 0.3f * at, false);
         }
@@ -121,8 +118,6 @@ abstract class AssemblerGuiMixin extends BlockHoldInteraction {
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     private void inertial$drawTargetRing(GuiGraphics graphics, int width, int height, boolean hidden, CallbackInfo ci,
             @Local(ordinal = 0) float physicalPosition) {
-        // Simulated's pose is at the top-left of its 18 x 14 handle. The supplied 20 x 16
-        // ring extends one GUI pixel on each side. Keep the fractional 51-pixel travel.
         var pose = graphics.pose();
         pose.pushPose();
         pose.translate(0f, 51f * (physicalPosition - animatedValue), 0f);

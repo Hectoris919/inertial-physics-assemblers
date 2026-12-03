@@ -30,7 +30,6 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Main-thread discovery, shared fairly by all actively driven assemblers. */
 public final class StructureSizing {
     private static final ArrayDeque<Job> QUEUE = new ArrayDeque<>();
     private StructureSizing() {}
@@ -98,19 +97,18 @@ public final class StructureSizing {
                 count = blocks.isEmpty() ? 1 : countTransfer(level, BoundingBox3i.from(blocks), blocks, assembler.getBlockPos());
             } else {
                 if (!plot.advance()) return false;
-                count = withAttachedContraptions(level, plot.sub.getPlot().getBoundingBox(),
+				assert level != null;
+				count = withAttachedContraptions(level, plot.sub.getPlot().getBoundingBox(),
                         pos -> Sable.HELPER.getContaining(level, pos) == plot.sub && !level.getBlockState(pos).isAir(),
                         plot.blocks - 1);
             }
             done = true;
-            // Drop graph, glue and chunk references as soon as counting finishes.
             ground = null;
             plot = null;
             return true;
         }
     }
 
-    /** The same individual movement and glue checks that Simulated calls in searchMovedStructure. */
     private static final class GroundWalk extends SimAssemblyContraption {
         private final UniqueLinkedList<BlockPos> frontier = new UniqueLinkedList<>();
         private final Set<BlockPos> visited = new HashSet<>();
@@ -118,7 +116,7 @@ public final class StructureSizing {
         private int remaining = provisionalSize();
 
         GroundWalk(ServerLevel level, BlockPos start) {
-            super(null, false); // PhysicsAssembler uses includeStart=true and includeEncasingGlue=true.
+            super(null, false);
             addInitialHoneyGlue(level, this, null, start, false);
             var state = level.getBlockState(start);
             if (!state.isAir() && !BlockMovementChecks.isBrittle(state)) frontier.add(start);
@@ -140,7 +138,6 @@ public final class StructureSizing {
 
         PlotCount(SubLevel sub) {
             this.sub = sub;
-            // Plot holders can change between ticks. The transfer is checked again before it moves anything.
             chunks = new ArrayList<>(sub.getPlot().getLoadedChunks()).iterator();
         }
 
