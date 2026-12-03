@@ -1,4 +1,5 @@
 /.idea/
+/.idea/modules/
 /.gradle/
 /build/
 *.iml
