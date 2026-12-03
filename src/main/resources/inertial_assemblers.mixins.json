@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.hectoris919.assemblers.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AssemblerBlockMixin",
+    "AssemblerEntityMixin",
+    "AssemblySizeMixin",
+    "DeployerUseMixin",
+    "DeployerCycleMixin",
+    "GlueSearchMixin",
+    "PlotWriteMixin",
+    "PlotChunkBoundsMixin"
+  ],
+  "client": [
+    "AssemblerGuiMixin"
+  ],
+  "injectors": {"defaultRequire": 1}
+}

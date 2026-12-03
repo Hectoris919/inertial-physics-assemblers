@@ -1,0 +1,47 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="inertial_assemblers"
+version="${modVersion}"
+displayName="Aeronautics: Inertial Physics Assemblers"
+description="Physics Assemblers, but less scary for servers"
+
+[[mixins]]
+config="inertial_assemblers.mixins.json"
+
+[[dependencies.inertial_assemblers]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.inertial_assemblers]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.267,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.inertial_assemblers]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.inertial_assemblers]]
+modId="simulated"
+type="required"
+versionRange="[1.3.3]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.inertial_assemblers]]
+modId="sable"
+type="required"
+versionRange="[2.0.6]"
+ordering="AFTER"
+side="BOTH"
