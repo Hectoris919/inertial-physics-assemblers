@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="All Rights Reserved"
+logoFile="inertial_physics_assemblers.png"
 
 [[mods]]
 modId="inertial_assemblers"
