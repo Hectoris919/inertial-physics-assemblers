@@ -3,10 +3,10 @@
   <h1>Aeronautics: Inertial Physics Assemblers</h1>
 </div>
 
-[![Modrinth](https://img.shields.io/modrinth/dt/9PsdRq7Q?logo=modrinth&color=00AF5C)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
-[![Curse Forge](https://img.shields.io/curseforge/dt/1541528?logo=curseforge&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/aeronautics-inertial-physics-assemblers)
-[![Mod Version](https://img.shields.io/modrinth/v/9PsdRq7Q)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
-[![MC Version](https://img.shields.io/modrinth/game-versions/9PsdRq7Q?label=available%20for%20MC)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
+[![Modrinth](https://img.shields.io/modrinth/dt/rq02Guk0?logo=modrinth&color=00AF5C)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
+[![Curse Forge](https://img.shields.io/curseforge/dt/1850251?logo=curseforge&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/aeronautics-inertial-physics-assemblers)
+[![Mod Version](https://img.shields.io/modrinth/v/rq02Guk0)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
+[![MC Version](https://img.shields.io/modrinth/game-versions/rq02Guk0?label=available%20for%20MC)](https://modrinth.com/mod/aeronautics-inertial-physics-assemblers)
 
 A mod that makes it harder for players to abuse Physics Assemblers in aeronautics-based servers.
 
